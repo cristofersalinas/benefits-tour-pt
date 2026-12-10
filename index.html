@@ -532,6 +532,10 @@ function posPop(n,anchor,align){const w=popp(n).firstElementChild;if(!w||!anchor
   w.style.transform='translate('+x+'px,'+(r.bottom+6)+'px)'}
 async function typeVal(inp,text,per=95,cb){for(const ch of text){inp.value+=ch;cb&&cb(inp.value);await sleep(per)}}
 
+/* catálogo: cartão de um benefício (o antepassado mais alto que contém só esse título) e a lista completa */
+const CAT4=['Refeições','Cuidados infantis','Seguro de saúde','Bem-estar'];
+const catCard=t=>{const sc=C('catalogo');let e=leaf(sc,t),last=e;while(e&&e.parentElement){if(CAT4.filter(x=>leaf(e,x)).length>1)break;last=e;e=e.parentElement}return last};
+const catList=()=>{const sc=C('catalogo');let e=leaf(sc,'Refeições');while(e&&e.parentElement&&CAT4.filter(x=>leaf(e,x)).length<4)e=e.parentElement;return e};
 /* el catálogo se deja tal como está en la plataforma: «Seguro de saúde» sigue «Em breve» (decisão 2026-12-10) */
 
 /* ---- assistente: paso 2 (selecionar) ---- */
@@ -554,10 +558,14 @@ function resetMass(){wzp('2e').innerHTML=WIZ2E}
 const feel=(txt)=>{tip.querySelector('p').textContent=txt};
 
 T.completo=[
- /* 1 · Catálogo */
+ /* 1 · Catálogo: todo o catálogo e o que está disponível hoje */
  {s:()=>{screen('catalogo');RESET()},
-  t:()=>cardOf(leaf(C('catalogo'),'Refeições'),110,240,500),pos:'right',
-  h:'Comece pelo catálogo',p:'Em Operações → Benefícios → Catálogo vê o que pode oferecer à equipa. Cada benefício aparece com o seu estado; aqui está ativo Refeições, para restaurantes, cafés e supermercados.'},
+  t:()=>catCard('Refeições'),pos:'bottom',
+  h:'Comece pelo catálogo',p:'Em Operações → Benefícios → Catálogo vê todos os benefícios. Por agora está disponível Refeições (ativo), para restaurantes, cafés e supermercados. Os restantes aparecem como «Em breve».'},
+ /* 1b · Seguro de saúde: ainda não na plataforma */
+ {s:()=>{screen('catalogo');RESET()},
+  t:()=>catCard('Seguro de saúde'),pos:'top',
+  h:'Seguro de saúde: com o seu executivo',p:'O seguro de saúde será ativado na plataforma. Até lá, pode pedir já uma cotação ao seu executivo comercial, que a trata consigo.'},
  /* 2 · Contas: entidade com conta */
  {s:()=>{screen('contas');RESET()},
   t:()=>cardOf(leaf(C('contas'),'Entidade legal de Lisboa'),110,300,1200),pos:'bottom',
