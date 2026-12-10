@@ -532,12 +532,7 @@ function posPop(n,anchor,align){const w=popp(n).firstElementChild;if(!w||!anchor
   w.style.transform='translate('+x+'px,'+(r.bottom+6)+'px)'}
 async function typeVal(inp,text,per=95,cb){for(const ch of text){inp.value+=ch;cb&&cb(inp.value);await sleep(per)}}
 
-/* ---- el catálogo: «Seguro de saúde» aparece como Ativo, igual que Refeições ---- */
-(()=>{const sc=C('catalogo'),ok=leaf(sc,'Ativo'),T4=['Refeições','Cuidados infantis','Seguro de saúde','Bem-estar'];if(!ok)return;
-  /* tarjeta = el ancestro más alto que contiene solo ese título (la pantalla está oculta: no se puede medir) */
-  const cardByTitle=t=>{let e=leaf(sc,t),last=e;while(e&&e.parentElement){if(T4.filter(x=>leaf(e,x)).length>1)break;last=e;e=e.parentElement}return last};
-  const card=cardByTitle('Seguro de saúde'),badge=[...card.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.trim()==='Em breve');
-  if(badge)badge.parentElement.replaceWith(ok.parentElement.cloneNode(true))})();
+/* el catálogo se deja tal como está en la plataforma: «Seguro de saúde» sigue «Em breve» (decisão 2026-12-10) */
 
 /* ---- assistente: paso 2 (selecionar) ---- */
 const WIZ2=wzp(2).innerHTML;                   /* estado inicial, para repetir a animação */
